@@ -9,6 +9,7 @@
 // Varje input ska ha value (eller checked) från filter, och onChange som anropar onChange med ett NYTT objekt.
 // Typer: ChangeEvent<HTMLInputElement> och ChangeEvent<HTMLSelectElement> (importera type ChangeEvent från react).
 import type { Filter as FilterTyp } from '../types.ts'
+import { kategorier } from '../data/kategorier.ts'
 
 type FilterProps = {
   filter: FilterTyp
@@ -42,11 +43,11 @@ export default function Filter({ filter, onChange }: FilterProps) {
           }
         >
           <option value="Alla">Alla</option>
-          <option value="Verktyg">Verktyg</option>
-          <option value="Sport">Sport</option>
-          <option value="Fest">Fest</option>
-          <option value="Trädgård">Trädgård</option>
-          <option value="Teknik">Teknik</option>
+          {kategorier.map((kategori) => (
+            <option key={kategori} value={kategori}>
+              {kategori}
+            </option>
+          ))}
         </select>
       </label>
       <label>
@@ -89,3 +90,22 @@ export default function Filter({ filter, onChange }: FilterProps) {
     </form>
   )
 }
+
+/*
+import { kategorier } from '../data/kategorier.ts'
+          {kategorier.map((category: string) => (
+            <option key={category} value={category}>
+              {category}
+            </option>
+          ))}
+
+*/
+
+/*
+          <option value="Verktyg">Verktyg</option>
+          <option value="Sport">Sport</option>
+          <option value="Fest">Fest</option>
+          <option value="Trädgård">Trädgård</option>
+          <option value="Teknik">Teknik</option>
+
+*/
