@@ -6,23 +6,42 @@
 //   - rendera <p className="antal" aria-live="polite">Visar {synliga.length} av {prylar.length} prylar</p>
 //   - är synliga tom? visa <p>Inga prylar matchar dina filter.</p> istället för <Prylar>
 //   - annars <Prylar prylar={synliga} ... />
-import { useState } from "react";
-import Layout from "./components/Layout.tsx";
-import Prylar from "./components/Prylar.tsx";
-import Card from "./components/Card.tsx";
-import { prylar } from "./data/prylar.ts";
-import { toggleFavorit } from "./utils/favoriter.ts";
+import { useState } from 'react'
+import Layout from './components/Layout.tsx'
+import Prylar from './components/Prylar.tsx'
+import Card from './components/Card.tsx'
+import { prylar } from './data/prylar.ts'
+import { toggleFavorit } from './utils/favoriter.ts'
+import type { Filter as FilterTyp } from './types.ts'
+import { tomtFilter, filtreraPrylar } from './utils/filter.ts'
+import Filter from './components/Filter.tsx'
 
 export default function App() {
-  const [favoriter, setFavoriter] = useState<number[]>([]);
+  const [favoriter, setFavoriter] = useState<number[]>([])
+  const [filterTyp, setFilter] = useState<FilterTyp>(tomtFilter)
+
+  // Härledd data: ingen state, räknas ut varje gång komponenten ritas.
+  const synliga = filtreraPrylar(prylar, filterTyp)
 
   function hanteraToggle(id: number) {
-    setFavoriter(toggleFavorit(favoriter, id));
+    setFavoriter(toggleFavorit(favoriter, id))
   }
 
   return (
     <Layout antalFavoriter={favoriter.length}>
-      <Prylar prylar={prylar} favoriter={favoriter} onToggleFavorit={hanteraToggle} />
+      <Filter filter={filterTyp} onChange={setFilter} />
+      <p className="antal" aria-live="polite">
+        Visar {synliga.length} av {prylar.length} prylar
+      </p>
+      {synliga.length === 0 ? (
+        <p>Inga prylar matchar dina filter.</p>
+      ) : (
+        <Prylar
+          prylar={synliga}
+          favoriter={favoriter}
+          onToggleFavorit={hanteraToggle}
+        />
+      )}
       <Card rubrik="Så funkar det">
         <ol>
           <li>Hitta en pryl hos en granne.</li>
@@ -31,5 +50,5 @@ export default function App() {
         </ol>
       </Card>
     </Layout>
-  );
+  )
 }
